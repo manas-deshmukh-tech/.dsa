@@ -1,0 +1,100 @@
+
+# Priority Queue using Linked List
+
+class Node:
+    def __init__(self,val,priority):
+        self.data=val
+        self.priority=priority
+        self.next=None
+
+class PriorityQueue:
+    def __init__(self):
+        self.front=None
+
+    # Insert element according to priority
+    def enqueue(self,element,priority):
+        new_node=Node(element,priority)
+
+        if self.front==None or priority<self.front.priority:
+            new_node.next=self.front
+            self.front=new_node
+        else:
+            temp=self.front
+
+            while temp.next and temp.next.priority<=priority:
+                temp=temp.next
+
+            new_node.next=temp.next
+            temp.next=new_node
+
+    # Delete highest priority element
+    def dequeue(self):
+        if self.front==None:
+            print("Priority Queue is empty")
+        else:
+            temp=self.front
+            print("Deleted element:",temp.data)
+            self.front=temp.next
+            temp=None
+
+    # Display highest priority element
+    def peek(self):
+        if self.front==None:
+            print("Priority Queue is empty")
+        else:
+            print("Front element:",self.front.data)
+            print("Priority:",self.front.priority)
+
+    # Check empty
+    def isempty(self):
+        return self.front==None
+
+    # Count elements
+    def count(self):
+        temp=self.front
+        c=0
+        while temp:
+            c+=1
+            temp=temp.next
+        print("Total elements:",c)
+
+    # Search element
+    def search(self,value):
+        temp=self.front
+        pos=1
+        while temp:
+            if temp.data==value:
+                print("Element found at position:",pos)
+                return
+            temp=temp.next
+            pos+=1
+        print("Element not found")
+
+    # Display priority queue
+    def printQueue(self):
+        if self.front==None:
+            print("Priority Queue is empty")
+        else:
+            temp=self.front
+            print("Priority Queue elements:")
+            while temp:
+                print(temp.data,"Priority:",temp.priority)
+                temp=temp.next
+
+
+# Main Program
+pq=PriorityQueue()
+
+pq.enqueue('A',3)
+pq.enqueue('B',1)
+pq.enqueue('C',2)
+pq.enqueue('D',1)
+pq.enqueue('E',4)
+
+pq.printQueue()
+pq.dequeue()
+pq.printQueue()
+pq.peek()
+pq.count()
+pq.search('C')
+print("Is Empty:",pq.isempty())
