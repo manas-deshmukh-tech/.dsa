@@ -1,0 +1,118 @@
+
+# Singly Linear Linked List
+
+class Node:
+    def __init__(self, value):
+        self.data = value
+        self.next = None
+
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    # Insert node at end
+    def append(self, new_node):
+        if self.head == None:
+            self.head = new_node
+        else:
+            temp = self.head
+            while temp.next:
+                temp = temp.next
+            temp.next = new_node
+
+    # Insert node at given position
+    def insert(self, new_node, pos):
+        if pos == 1:
+            new_node.next = self.head
+            self.head = new_node
+        else:
+            temp = self.head
+            p = 1
+            while p < pos - 1 and temp:
+                temp = temp.next
+                p += 1
+
+            if temp == None:
+                print("Invalid Position")
+                return
+
+            new_node.next = temp.next
+            temp.next = new_node
+
+    # Delete node by value
+    def delete(self, value):
+        temp = self.head
+        prev = None
+
+        while temp and temp.data != value:
+            prev = temp
+            temp = temp.next
+
+        if temp == None:
+            print("Value is not present")
+            return
+
+        if prev == None:
+            self.head = temp.next
+        else:
+            prev.next = temp.next
+
+        temp = None
+
+    # Search element
+    def search(self, value):
+        temp = self.head
+        pos = 1
+
+        while temp:
+            if temp.data == value:
+                print("Element found at position:", pos)
+                return
+            temp = temp.next
+            pos += 1
+
+        print("Element not found")
+
+    # Count nodes
+    def count(self):
+        temp = self.head
+        c = 0
+
+        while temp:
+            c += 1
+            temp = temp.next
+
+        print("Total nodes:", c)
+
+    # Display linked list
+    def display(self):
+        temp = self.head
+        print("List elements:")
+
+        while temp:
+            print(temp.data, end=" -> ")
+            temp = temp.next
+
+        print("None")
+
+
+# Main Program
+list1 = LinkedList()
+
+list1.append(Node(10))
+list1.append(Node(20))
+list1.append(Node(30))
+list1.append(Node(40))
+list1.append(Node(50))
+
+list1.display()
+
+list1.insert(Node(25), 3)
+list1.display()
+
+list1.delete(40)
+list1.display()
+
+list1.search(30)
+list1.count()
