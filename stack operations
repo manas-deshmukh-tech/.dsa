@@ -1,0 +1,96 @@
+
+# Stack using Linked List
+
+class Node:
+    def __init__(self, value):
+        self.data=value
+        self.next=None
+
+class stack:
+    def __init__(self):
+        self.top=None
+
+    def isempty(self):
+        return self.top is None
+
+    # Insert element
+    def push(self, new_node):
+        new_node.next=self.top
+        self.top=new_node
+
+    # Delete element
+    def pop(self):
+        if self.isempty():
+            print("Stack is empty")
+        else:
+            temp=self.top
+            print("Popped element:",temp.data)
+            self.top=self.top.next
+            temp=None
+
+    # Display top element
+    def peek(self):
+        if self.isempty():
+            print("Stack is empty")
+        else:
+            print("Top element:",self.top.data)
+
+    # Count elements
+    def count(self):
+        temp=self.top
+        c=0
+        while temp:
+            c+=1
+            temp=temp.next
+        print("Total elements:",c)
+
+    # Search element
+    def search(self,value):
+        temp=self.top
+        pos=1
+        while temp:
+            if temp.data==value:
+                print("Element found at position:",pos)
+                return
+            temp=temp.next
+            pos+=1
+        print("Element not found")
+
+    # Reverse stack
+    def reverse(self):
+        temp=self.top
+        st1=stack()
+        while temp:
+            st1.push(Node(temp.data))
+            temp=temp.next
+        print("Reversed stack:")
+        st1.display()
+
+    # Display stack
+    def display(self):
+        if self.isempty():
+            print("Stack is empty")
+        else:
+            temp=self.top
+            print("Stack elements...")
+            while temp:
+                print(temp.data)
+                temp=temp.next
+
+
+# Main Program
+st=stack()
+
+st.push(Node(10))
+st.push(Node(100))
+st.push(Node(45))
+st.push(Node(78))
+st.push(Node(90))
+
+st.display()
+st.pop()
+st.display()
+st.peek()
+st.count()
+st.search(45)
+st.reverse()
