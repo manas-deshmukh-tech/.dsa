@@ -1,0 +1,93 @@
+
+# Linear Queue using Linked List
+
+class Node:
+    def __init__(self,val):
+        self.data=val
+        self.next=None
+
+class Queue:
+    def __init__(self):
+        self.front=None
+        self.rear=None
+
+    # Insert element
+    def enqueue(self,element):
+        new_node=Node(element)
+        if self.rear==None:
+            self.front=self.rear=new_node
+        else:
+            self.rear.next=new_node
+            self.rear=new_node
+
+    # Delete element
+    def dequeue(self):
+        if self.front==None:
+            print("Queue is empty")
+            return
+        temp=self.front
+        print("Deleted element:",temp.data)
+        self.front=temp.next
+        if self.front==None:
+            self.rear=None
+        temp=None
+
+    # Display front element
+    def peek(self):
+        if self.front==None:
+            print("Queue is empty")
+        else:
+            print("Front element:",self.front.data)
+
+    # Check empty
+    def isempty(self):
+        return self.front==None
+
+    # Count elements
+    def count(self):
+        temp=self.front
+        c=0
+        while temp:
+            c+=1
+            temp=temp.next
+        print("Total elements:",c)
+
+    # Search element
+    def search(self,value):
+        temp=self.front
+        pos=1
+        while temp:
+            if temp.data==value:
+                print("Element found at position:",pos)
+                return
+            temp=temp.next
+            pos+=1
+        print("Element not found")
+
+    # Display queue
+    def printQueue(self):
+        if self.front==None:
+            print("Queue is empty")
+        else:
+            temp=self.front
+            print("Queue elements:")
+            while temp:
+                print(temp.data,end=" ")
+                temp=temp.next
+            print()
+
+
+# Main Program
+myQueue=Queue()
+myQueue.enqueue('A')
+myQueue.enqueue('B')
+myQueue.enqueue('C')
+myQueue.enqueue('D')
+
+myQueue.printQueue()
+myQueue.dequeue()
+myQueue.printQueue()
+myQueue.peek()
+myQueue.count()
+myQueue.search('C')
+print("Is Empty:",myQueue.isempty())
